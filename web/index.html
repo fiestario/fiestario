@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo invitación 15 años</title>
+<title>Fiestario · Invitaciones digitales con confirmación por WhatsApp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Parisienne&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Bodoni+Moda:wght@400;500;600&family=Inter:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&family=Great+Vibes&family=Dancing+Script:wght@500;600&family=Quicksand:wght@400;600;700&family=Cinzel:wght@500;600&display=swap">
 <style>
@@ -833,7 +833,7 @@ tr.arch{opacity:.6}
   <symbol id="orn-copo" viewBox="0 0 40 40"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M20 3v34M5.3 11.5l29.4 17M5.3 28.5l29.4-17"/><path d="M15 6.5l5 4 5-4M15 33.5l5-4 5 4M7 16.5l6-1-2-6M33 23.5l-6 1 2 6M7 23.5l6 1-2 6M33 16.5l-6-1 2-6"/></g></symbol>
 </defs></svg>
 <header class="top">
-  <b id="brandHdr">Atelier de Invitaciones</b>
+  <b id="brandHdr">Fiestario</b>
   <nav class="tabs" aria-label="Vistas">
     <a href="#catalogo" id="t-cat">Catálogo</a>
     <a href="#empresa" id="t-emp">Mi empresa</a>
@@ -1240,7 +1240,7 @@ tr.arch{opacity:.6}
           <li>Preguntar uno por uno si van y cuántos son.</li>
           <li>Llevar la lista en un cuaderno o perdida en mil chats.</li>
           <li>Pagar platos de invitados que al final no llegan.</li></ul></div>
-        <div class="ba-c ba-b"><h3>Así es con nosotras</h3><ul>
+        <div class="ba-c ba-b"><h3>Así es con Fiestario</h3><ul>
           <li>La invitación llega en un sobre por WhatsApp, con el nombre de cada familia.</li>
           <li>Cada familia confirma con un toque y dice cuántos van.</li>
           <li>Ves en tu celular quién confirmó, quién falta y quién no come mariscos.</li>
@@ -1494,7 +1494,7 @@ const BASE=[
  {id:"agredo",f:"Agredo Vivas",c:4,s:"ok",a:["Hugo Agredo","Nelly Vivas","Daniel Agredo"],d:""},
  {id:"gloria",f:"Profesora Gloria Hurtado",k:"ind",saludo:"Querida",c:1,s:"pe",a:[],d:"",ind:true}
 ];
-const KEY="demo15-v8";
+const KEY="fiestario-v1";
 const kindOf=f=>f.k||(f.ind?"ind":"fam");
 const isPl=f=>!f||kindOf(f)!=="ind"||f.c>1;
 const lbl=f=>!f?"Tu invitación":kindOf(f)==="fam"?`Familia ${f.f}`:f.f;
@@ -1690,34 +1690,34 @@ function fichaBase(o){
 }
 function CATALOGO0(){return {
  paquetes:[
-  {id:"esencial",nombre:"Esencial",precio:180000,limite:60,para:"Tú la armas desde tu portal.",incluye:["Invitación con sobre animado y música","Plantilla a elegir con tu color","Confirmación de asistencia y pase de honor","Envío por WhatsApp con el nombre de cada familia","Hasta 60 invitaciones"]},
-  {id:"gestion",nombre:"Gestión",precio:280000,limite:150,rec:true,para:"Te acompañamos de principio a fin.",incluye:["Todo lo del paquete Esencial","Cargamos tu lista de invitados por ti","Revisamos textos y fotos contigo antes de aprobar","Libro de deseos para la quinceañera","Hasta 150 invitaciones"]},
-  {id:"premium",nombre:"Premium",precio:420000,limite:0,para:"Hecha a la medida de tu familia.",incluye:["Todo lo del paquete Gestión","Diseño exclusivo con tus colores y detalles","Frase de bienvenida escrita con la familia","Video de 30 segundos para estados de WhatsApp","Invitaciones sin límite"]}
+  {id:"esencial",nombre:"Básica",precio:59000,limite:60,para:"Tú la armas desde tu portal.",incluye:["Invitación con sobre animado y música","Plantilla a elegir con tu color","Confirmación de asistencia y pase de honor","Envío por WhatsApp con el nombre de cada familia","Hasta 60 invitaciones"]},
+  {id:"gestion",nombre:"Gestión",precio:129000,limite:150,rec:true,para:"Te acompañamos de principio a fin.",incluye:["Todo lo del paquete Básica","Cargamos tu lista de invitados por ti","Revisamos textos y fotos contigo antes de aprobar","Libro de deseos para la quinceañera","Hasta 150 invitaciones"]},
+  {id:"premium",nombre:"Premium",precio:199000,limite:0,para:"Hecha a la medida de tu familia.",incluye:["Todo lo del paquete Gestión","Diseño exclusivo con tus colores y detalles","Frase de bienvenida escrita con la familia","Video de 30 segundos para estados de WhatsApp","Invitaciones sin límite"]}
  ],
  medida:150000,
  adicionales:[["Diseño a la medida",150000],["Video para estados de WhatsApp",90000],["Entrega urgente en 48 horas",40000],["Libro de deseos en PDF para imprimir",35000]],
  pago:"50 % para empezar y el otro 50 % antes de enviar las invitaciones, por transferencia o Nequi."
 }}
 function seed(){
- const c1={id:"c1",origen:"Instagram",mama:"Martha Lucía Ordóñez",cel:"3104567821",codigo:"482915",paquete:"gestion",precio:280000,pagos:[{v:140000,at:"2026-11-15"}],creada:"2026-11-15",
+ const c1={id:"c1",origen:"Instagram",mama:"Martha Lucía Ordóñez",cel:"3104567821",codigo:"482915",paquete:"gestion",precio:129000,pagos:[{v:140000,at:"2026-11-15"}],creada:"2026-11-15",
   ficha:fichaBase({q:"Valentina",fecha:"2027-03-13",limite:"2027-02-20",quien:"padres",familia:{mama:"Martha Lucía Ordóñez",papa:"Ricardo Gómez",hermanos:"Juan José, Mariana",abuelos:"Gloria Hurtado, Alberto Ordóñez",parejaMama:"Andrés Velasco",parejaPapa:"Paola Sánchez"},padrinos:["Claudia Paz","Hernando Ruiz"],cer:"Iglesia de San Francisco, Popayán",rec:"Salón Los Arrayanes, Popayán",damas:["Sara","Isabella","Mariana","Juliana"],chamb:["Samuel","Tomás","Martín","Nicolás"]}),
   fams:JSON.parse(JSON.stringify(BASE))};
- const c2={id:"c2",origen:"Una invitación que recibió",mama:"Liliana Muñoz",cel:"3157788990",codigo:"615204",paquete:"esencial",precio:180000,pagos:[{v:90000,at:"2026-11-24"}],creada:"2026-11-24",
+ const c2={id:"c2",origen:"Una invitación que recibió",mama:"Liliana Muñoz",cel:"3157788990",codigo:"615204",paquete:"esencial",precio:59000,pagos:[{v:90000,at:"2026-11-24"}],creada:"2026-11-24",
   ficha:fichaBase({q:"Sofía",fecha:"2027-04-24",plantilla:"coquette",quien:"padres",familia:{mama:"Liliana Muñoz",papa:"Jorge Rengifo"},cer:"",rec:"Hacienda La Herradura, Popayán",estado:"cambios",pedidos:[{t:"Quiero el lila un poco más suave y una frase de bienvenida más corta.",at:"28 nov"}],vals:["A Thousand Years","Christina Perri"]}),
   fams:[{id:"rengifo",f:"Rengifo Paz",c:4,s:"pe",a:[],d:"",tel:"3001112233",added:true},{id:"tia-rosa",f:"Tía Rosa",k:"ind",saludo:"Querida",c:1,s:"pe",a:[],d:"",tel:"3112223344",added:true},{id:"munoz-daza",f:"Muñoz Daza",c:3,s:"pe",a:[],d:"",tel:"3203334455",added:true},{id:"amigos-curso",f:"Amigos del curso",k:"grp",saludo:"Queridos",c:6,s:"pe",a:[],d:"",tel:"3014445566",added:true}]};
  Object.assign(c2.ficha,{favoritos:["mariposas","coquette","jardin"],favMsg:"Me encantan las mariposas, ¿se puede en lila?",favAt:"29 nov",medida:{desc:"Mariposas en lila, pero con flores silvestres y letra hecha a mano.",colores:"Lila, blanco y verde suave",link:"",refs:["referencia-1.jpg","referencia-2.jpg"],at:"30 nov",estado:"cotizar",incluido:false,precio:null}});
- const c3={id:"c3",origen:"Recomendación de una clienta",mama:"Diana Cerón",cel:"3186655443",codigo:"730418",paquete:"premium",precio:420000,pagos:[{v:210000,at:"2026-10-20"},{v:210000,at:"2026-11-10"}],creada:"2026-10-20",
+ const c3={id:"c3",origen:"Recomendación de una clienta",mama:"Diana Cerón",cel:"3186655443",codigo:"730418",paquete:"premium",precio:199000,pagos:[{v:210000,at:"2026-10-20"},{v:210000,at:"2026-11-10"}],creada:"2026-10-20",
   ficha:fichaBase({q:"Mariana",fecha:"2026-12-19",limite:"2026-12-07",plantilla:"moderna",quien:"mama",familia:{mama:"Diana Cerón"},padrinos:["Luz Dary Cerón"],cer:"Catedral Basílica, Popayán",rec:"Club Campestre, Popayán",estado:"aprobada",aprobadaEl:"12 nov",damas:["Valeria","Antonella"],chamb:["Emilio","Santiago"]}),
   fams:[{id:"ceron-paredes",f:"Cerón Paredes",c:4,s:"ok",a:["Luis Cerón","Amparo Paredes","Camila Cerón"],ad:3,ni:0,d:"",m:"Mariana, eres la luz de esta familia. ¡A bailar toda la noche!",sent:true},{id:"lopez-v",f:"López Valencia",c:3,s:"ok",a:["Rubén López","Nidia Valencia"],ad:2,ni:0,d:"Una persona sin gluten",sent:true},{id:"tio-hernan",f:"Tío Hernán",k:"ind",saludo:"Querido",c:2,s:"pe",a:[],d:"",sent:true,op:true},{id:"daza",f:"Daza Orozco",c:4,s:"no",a:[],d:"",m:"Te queremos mucho. Estaremos de viaje, pero celebramos contigo desde lejos.",sent:true},{id:"companeras",f:"Compañeras de danza",k:"grp",saludo:"Queridas",c:5,s:"pe",a:[],d:"",sent:true}]};
- const c4={id:"c4",origen:"Una invitación que recibió",mama:"Claudia Rengifo",cel:"3122233445",codigo:"508126",paquete:"gestion",precio:280000,pagos:[{v:140000,at:"2026-10-05"},{v:140000,at:"2026-11-03"}],creada:"2026-10-05",
+ const c4={id:"c4",origen:"Una invitación que recibió",mama:"Claudia Rengifo",cel:"3122233445",codigo:"508126",paquete:"gestion",precio:129000,pagos:[{v:140000,at:"2026-10-05"},{v:140000,at:"2026-11-03"}],creada:"2026-10-05",
   ficha:fichaBase({q:"Daniela",fecha:"2026-11-21",limite:"2026-11-07",plantilla:"floral",quien:"padres",familia:{mama:"Claudia Rengifo",papa:"Mauricio Paz"},cer:"",rec:"Salón Monserrate, Popayán",estado:"aprobada",aprobadaEl:"10 oct"}),
   fams:[{id:"paz-r",f:"Paz Rengifo",c:4,s:"ok",a:["Álvaro Paz","Inés Rengifo","Lucas Paz"],ad:3,ni:0,d:"",m:"Dani, fue una noche hermosa. ¡Te queremos!",sent:true},{id:"tia-marta",f:"Tía Marta",k:"ind",saludo:"Querida",c:1,s:"ok",a:["Marta Rengifo"],ad:1,ni:0,d:"",m:"Mi princesa, que Dios te llene de bendiciones.",sent:true},{id:"ortega",f:"Ortega Muñoz",c:3,s:"ok",a:["Jairo Ortega","Patricia Muñoz"],ad:2,ni:0,d:"",sent:true},{id:"vivas",f:"Vivas Cruz",c:2,s:"no",a:[],d:"",sent:true}]};
- const c5={id:"c5",origen:"Salón o proveedor aliado",mama:"Sandra Muñoz",cel:"3165544332",codigo:"294407",paquete:"esencial",precio:180000,pagos:[{v:90000,at:"2026-07-10"},{v:90000,at:"2026-08-01"}],creada:"2026-07-10",cerrada:"2026-08-20",resena:true,
+ const c5={id:"c5",origen:"Salón o proveedor aliado",mama:"Sandra Muñoz",cel:"3165544332",codigo:"294407",paquete:"esencial",precio:59000,pagos:[{v:90000,at:"2026-07-10"},{v:90000,at:"2026-08-01"}],creada:"2026-07-10",cerrada:"2026-08-20",resena:true,
   ficha:fichaBase({q:"Juliana",fecha:"2026-08-15",limite:"2026-08-01",plantilla:"coquette",quien:"mama",familia:{mama:"Sandra Muñoz"},cer:"",rec:"Club Los Robles, Popayán",estado:"aprobada",aprobadaEl:"12 jul"}),
   fams:[{id:"lopez-s",f:"López Ruiz",c:3,s:"ok",a:["Ana López","Pedro Ruiz"],ad:2,ni:0,d:"",tel:"3001239876",added:true,sent:true,m:"Juli, ¡qué noche tan bonita!"},{id:"prima-sara",f:"Prima Sara",k:"ind",saludo:"Querida",c:1,s:"ok",a:["Sara Muñoz"],ad:1,ni:0,d:"",tel:"3109876543",added:true,sent:true}]};
- const c6={id:"c6",origen:"TikTok",contrata:"quince",mama:"Sara Valencia",cel:"3205556677",codigo:"361590",resp:{nombre:"Gloria Valencia",parentesco:"mamá",cel:"3114445566",codigo:"847203"},paquete:"gestion",precio:280000,pagos:[{v:140000,at:"2026-11-28"}],creada:"2026-11-28",
+ const c6={id:"c6",origen:"TikTok",contrata:"quince",mama:"Sara Valencia",cel:"3205556677",codigo:"361590",resp:{nombre:"Gloria Valencia",parentesco:"mamá",cel:"3114445566",codigo:"847203"},paquete:"gestion",precio:129000,pagos:[{v:140000,at:"2026-11-28"}],creada:"2026-11-28",
   ficha:fichaBase({q:"Sara",fecha:"2027-06-05",plantilla:"celestial",quien:"mama",familia:{mama:"Gloria Valencia"},cer:"",rec:"Hotel Dann Monasterio, Popayán"}),fams:[]};
- return {marca:"Atelier de Invitaciones",wa:"",ig:"",tt:"",cli:"c1",clientes:[c1,c2,c3,c4,c5,c6],ref:{desc:20000,premio:20000},fotosEj:{},
+ return {marca:"Fiestario",wa:"3226023770",ig:"",tt:"",cli:"c1",clientes:[c1,c2,c3,c4,c5,c6],ref:{desc:20000,premio:20000},fotosEj:{},
   leads:[{id:"l1",n:"Paola Rengifo",cel:"3001239999",q:"Ana Sofía",fecha:"2027-05-15",estilo:"mariposas",ref:"",at:"2026-12-01",estado:"nueva"},{id:"l2",n:"Catalina Muñoz",cel:"3017778899",q:"Isabela",fecha:"2027-02-27",estilo:"glam",ref:"",at:"2026-11-25",estado:"contactada",contactAt:"2026-11-26"},{id:"l3",n:"Luz Mery Ortiz",cel:"3152224466",q:"Juliana",fecha:"",estilo:"",ref:"MARTHA-915",at:"2026-12-02",estado:"nueva"}],catalogo:CATALOGO0(),bloqueoPago:true,testimonios:[],
   costos:{porClienta:30000,fijos:[["Dominio y hosting",25000],["Publicidad en Instagram",100000],["Internet y plan de datos",40000]]}};
 }
