@@ -1,7 +1,9 @@
 {
-  // Cloudflare publica la carpeta dist/ (generada con `npm run build`) como sitio estático.
+  // Cloudflare publica la carpeta dist/ como sitio estático.
+  // build.command arma la página antes de publicar, aunque el panel no tenga comando de build.
   "name": "fiestario",
   "compatibility_date": "2026-12-01",
+  "build": { "command": "npm ci && npm run build" },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
