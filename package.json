@@ -1,0 +1,16 @@
+{
+  "name": "fiestario",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test:db": "bash tests/run_db.sh && bash tests/test_paralelo.sh"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}
