@@ -10,7 +10,8 @@ import json, re, subprocess, sys, time, os
 from playwright.sync_api import sync_playwright
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PSQL = ["psql", "-h", "/tmp", "-p", "54322", "-U", "postgres", "-d", "fiestario_e2e", "-qtA", "-v", "ON_ERROR_STOP=1"]
+H, PT, U = os.environ.get("PGHOST", "/tmp"), os.environ.get("PGPORT", "54322"), os.environ.get("PGUSER", "postgres")
+PSQL = ["psql", "-h", H, "-p", PT, "-U", U, "-d", "fiestario_e2e", "-qtA", "-v", "ON_ERROR_STOP=1"]
 SB = "https://tgvqcjwyxavtjyvfqdow.supabase.co"
 fallas = []
 
@@ -50,7 +51,7 @@ def check(cond, texto):
     if not cond: fallas.append(texto)
 
 # Base limpia con migraciones y datos de ensayo
-subprocess.run(["psql", "-h", "/tmp", "-p", "54322", "-U", "postgres", "-q", "-c", "drop database if exists fiestario_e2e",
+subprocess.run(["psql", "-h", H, "-p", PT, "-U", U, "-q", "-c", "drop database if exists fiestario_e2e",
                 "-c", "create database fiestario_e2e"], capture_output=True)
 for f in ["tests/supabase_stub.sql"] + sorted("supabase/migrations/" + x for x in os.listdir(os.path.join(RAIZ, "supabase/migrations"))):
     r = subprocess.run(PSQL[:-2] + ["-v", "ON_ERROR_STOP=1", "-f", os.path.join(RAIZ, f)], capture_output=True, text=True)

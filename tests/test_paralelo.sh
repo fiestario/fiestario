@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ataques en paralelo: fuerza bruta de PIN y exceso de cupos. Requiere run_db.sh antes.
-P="psql -h /tmp -p 54322 -U postgres -d fiestario_test -qtA"
+P="psql -h ${PGHOST:-/tmp} -p ${PGPORT:-54322} -U ${PGUSER:-postgres} -d fiestario_test -qtA"
 $P -c "update public.eventos set estado='borrador', permitir_envio=false where codigo='eventobb'; delete from public.intentos_pin; select public.codigo_aleatorio(1);" >/dev/null
 # 40 PINes distintos al mismo tiempo contra eventobb (PIN real 5678 incluido)
 for pin in $(seq 5650 5689); do
