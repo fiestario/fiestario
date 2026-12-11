@@ -18,7 +18,7 @@ insert into public.eventos(id, cliente_id, festejado, codigo, paquete_id, precio
  ('30000000-0000-0000-0000-000000000002', '20000000-0000-0000-0000-000000000002', 'Sofía', 'eventobb', '10000000-0000-0000-0000-000000000001', 280000, current_date - 1);
 insert into public.familias(id, evento_id, nombre, cupos, token, celular) values
  ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', 'Familia Pérez', 4, 'tokenperez', '3100000001'),
- ('40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000002', 'Familia Ruiz', 2, 'tokenruiz', '3100000002');
+ ('40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000002', 'Familia Ruiz', 2, 'tokenruizz', '3100000002');
 insert into public.pagos(evento_id, valor) values ('30000000-0000-0000-0000-000000000001', 140000);
 
 -- Andrea fija los PIN (como admin)
@@ -71,7 +71,7 @@ end $$;
 -- Antes del pago: la invitación no abre, la clienta no ve enlaces y no puede enviar
 do $$ declare s text; j jsonb; begin
   if public.invitacion('tokenperez') is not null then raise exception 'FALLA invitación abre sin habilitar envío'; end if;
-  begin perform public.responder_invitacion('tokenperez', true, 1, null); raise exception 'FALLA responde sin habilitar';
+  begin perform public.responder_invitacion('tokenperez', true, p_adultos => 1); raise exception 'FALLA responde sin habilitar';
   exception when others then if sqlerrm like 'FALLA%' then raise; end if; end;
   s := public.cliente_entrar('eventoaa', '1234');
   j := public.cliente_evento(s);
@@ -79,7 +79,7 @@ do $$ declare s text; j jsonb; begin
   if (public.cliente_vista_previa(s))->'evento'->>'festejado' <> 'Valentina' then raise exception 'FALLA vista previa'; end if;
   begin perform public.cliente_marcar_enviada(s, '40000000-0000-0000-0000-000000000001'); raise exception 'FALLA envía sin habilitar';
   exception when others then if sqlerrm like 'FALLA%' then raise; end if; end;
-  begin perform public.responder_invitacion('tokenperez', null, 1, null); raise exception 'FALLA acepta respuesta nula';
+  begin perform public.responder_invitacion('tokenperez', null, p_adultos => 1); raise exception 'FALLA acepta respuesta nula';
   exception when others then if sqlerrm like 'FALLA%' then raise; end if; end;
   raise notice 'OK 4b sin pago no hay invitación ni enlaces (sí vista previa)';
 end $$;
@@ -94,10 +94,24 @@ do $$ declare j jsonb; begin
   if j::text like '%precio%' or j::text like '%pin_hash%' or j::text like '%Ruiz%' or j::text like '%3100000001%'
     then raise exception 'FALLA invitación expone datos privados: %', j; end if;
   if public.invitacion('tokenfalso') is not null then raise exception 'FALLA token falso abre invitación'; end if;
-  perform public.responder_invitacion('tokenperez', true, 3, 'Allá estaremos');
-  begin perform public.responder_invitacion('tokenperez', true, 9, null); raise exception 'FALLA acepta más cupos';
+  perform public.responder_invitacion('tokenperez', true, p_adultos => 2, p_ninos => 1,
+    p_asistentes => '["Carlos Pérez", "  ", "Ana Pérez", "Sobra 1", "Sobra 2"]', p_dieta => 'Vegetariano',
+    p_mensaje => 'Allá estaremos');
+  reset role;
+  if (select asistentes from public.familias where token='tokenperez') <> '["Carlos Pérez","Ana Pérez","Sobra 1"]'::jsonb
+    then raise exception 'FALLA nombres: %', (select asistentes from public.familias where token='tokenperez'); end if;
+  if (select confirmados from public.familias where token='tokenperez') <> 3 then raise exception 'FALLA confirmados'; end if;
+  set role anon;
+  -- cambiar a "no" limpia los asistentes y la dieta
+  perform public.responder_invitacion('tokenperez', false);
+  reset role;
+  if (select asistentes::text || coalesce(dieta,'') || confirmados from public.familias where token='tokenperez') <> '[]0'
+    then raise exception 'FALLA el no no limpia'; end if;
+  set role anon;
+  perform public.responder_invitacion('tokenperez', true, p_adultos => 3, p_mensaje => 'Allá estaremos');
+  begin perform public.responder_invitacion('tokenperez', true, p_adultos => 9); raise exception 'FALLA acepta más cupos';
   exception when others then if sqlerrm like 'FALLA%' then raise; end if; end;
-  begin perform public.responder_invitacion('tokenruiz', true, 1, null); raise exception 'FALLA responde tras fecha límite';
+  begin perform public.responder_invitacion('tokenruizz', true, p_adultos => 1); raise exception 'FALLA responde tras fecha límite';
   exception when others then if sqlerrm like 'FALLA%' then raise; end if; end;
   raise notice 'OK 5 invitado ve solo lo suyo, cupos y fecha límite se respetan';
 end $$;

@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test:db": "bash tests/run_db.sh && bash tests/test_paralelo.sh"
+    "test:db": "bash tests/run_db.sh && bash tests/test_paralelo.sh",
+    "test:e2e": "npm run build && python3 tests/e2e_invitacion.py"
   },
   "devDependencies": {
     "vite": "^8.4.2"
