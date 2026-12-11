@@ -61,7 +61,8 @@ insert into public.clientes(id,nombre) values ('20000000-0000-0000-0000-00000000
 insert into public.eventos(id,cliente_id,festejado,fecha,hora,codigo,paquete_id,permitir_envio,fecha_limite_rsvp,diseno,contenido)
   values ('30000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','Valentina <b>XSS</b>',
           current_date+60,'19:00','pruebaaa','10000000-0000-0000-0000-000000000001',true,current_date+30,
-          '{"plantilla":"paris"}','{}');
+          '{"plantilla":"paris"}',
+          '{"musica":{"activa":true,"estilo":"youtube","yt":"https://youtu.be/dQw4w9WgXcQ","inicio":12},"video":{"yt":"https://www.youtube.com/watch?v=aqz-KE-bpKQ"}}');
 insert into public.eventos(id,cliente_id,festejado,codigo,paquete_id,permitir_envio)
   values ('30000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000001','Sin pagar','pruebabb',
           '10000000-0000-0000-0000-000000000001',false);
@@ -117,6 +118,15 @@ try:
         txt = pg.inner_text("#rsvp")
         check("Invitado 2" not in txt and "Invitado 3" not in txt, "el pase no muestra 'Invitado 2/3' cuando no escriben nombres")
         pg.screenshot(path="/tmp/e2e_confirmado.png", full_page=False)
+        fr = pg.locator("#ytSong")
+        check(fr.count() == 1 and "dQw4w9WgXcQ" in (fr.get_attribute("src") or "") and "autoplay=1" in (fr.get_attribute("src") or "") and "start=12" in (fr.get_attribute("src") or ""),
+              "la canción de YouTube se carga al abrir el sobre, desde el segundo 12")
+        check(pg.locator("iframe[src*='aqz-KE-bpKQ']").count() == 1, "el video de YouTube aparece dentro de la invitación (paquete Gestión)")
+        check(pg.locator("#rsvp [data-story]").count() == 1, "aparece 'Compartir en mi estado que voy'")
+        with pg.expect_download(timeout=15000) as dl:
+            pg.click("#rsvp [data-story]")
+        ruta = "/tmp/e2e_historia.png"; dl.value.save_as(ruta)
+        check(os.path.getsize(ruta) > 50000, "la imagen 'Yo voy a los XV de…' se genera y descarga")
         check(not errs, f"sin errores de JavaScript {errs}")
 
         # 2. Recargar muestra la respuesta guardada
